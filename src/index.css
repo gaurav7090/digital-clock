@@ -1,0 +1,225 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;500;600&display=swap');
+
+/* Reset Defaults */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body, html, #root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden; /* Prevents scrollbars */
+}
+
+/* --- THEME COLORS --- */
+.light-theme {
+  --bg: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+  --glass-bg: rgba(255, 255, 255, 0.15);
+  --glass-border: rgba(255, 255, 255, 0.25);
+  --text-main: white;
+  --text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+  --toggle-bg: rgba(255, 255, 255, 0.2);
+  --weather-bg: rgba(255, 255, 255, 0.3);
+}
+
+.dark-theme {
+  --bg: radial-gradient(circle at center, #1a1a2e, #16213e, #0f3460); 
+  --glass-bg: rgba(0, 0, 0, 0.6);
+  --glass-border: rgba(0, 255, 242, 0.3);
+  --text-main: #00fff2;
+  --text-shadow: 0 0 10px rgba(0, 255, 242, 0.8);
+  --toggle-bg: rgba(0, 255, 242, 0.15);
+  --weather-bg: rgba(0, 255, 242, 0.1);
+}
+
+/* --- MAIN CONTAINER --- */
+/* This is the background that holds everything */
+.app-container {
+  position: relative; /* CRITICAL for buttons to sit in corners */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  width: 100vw;
+  background: var(--bg);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+  color: var(--text-main);
+  font-family: 'Inter', sans-serif;
+}
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* --- BUTTONS (THE FIX) --- */
+.btn-glass {
+  position: absolute; /* Allows us to pin them to corners */
+  top: 20px;          /* Distance from top */
+  padding: 12px 24px;
+  background: var(--toggle-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--text-main);
+  border-radius: 30px;
+  cursor: pointer;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.8rem;
+  backdrop-filter: blur(5px);
+  text-transform: uppercase;
+  z-index: 100; /* Forces them on top of everything */
+  transition: all 0.3s ease;
+}
+
+.btn-glass:hover {
+  transform: scale(1.05);
+  background: var(--glass-border);
+}
+
+/* Specific Positioning */
+.left-btn {
+  left: 20px; /* Pins to LEFT */
+}
+
+.right-btn {
+  right: 20px; /* Pins to RIGHT */
+}
+
+/* --- GLASS CLOCK CARD --- */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  padding: 3rem 5rem;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  /* 3D Settings */
+  transform-style: preserve-3d;
+}
+
+.time-container {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 5rem; /* Slightly smaller to fit screens better */
+  font-weight: 700;
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  text-shadow: var(--text-shadow);
+  gap: 10px;
+}
+
+.greeting {
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+  letter-spacing: 1px;
+}
+
+/* Date and Weather Row */
+.info-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.weather-badge {
+  background: var(--weather-bg);
+  padding: 6px 15px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  border: 1px solid var(--glass-border);
+}
+
+.date-text {
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.separator {
+  animation: blink 1s infinite;
+}
+@keyframes blink { 50% { opacity: 0.5; } }
+
+/* --- FOOTER --- */
+.slim-footer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 60px;
+  background: var(--glass-bg);
+  border-top: 1px solid var(--glass-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 30px;
+  z-index: 100;
+}
+
+.footer-right { display: flex; gap: 20px; }
+.social-icon { color: var(--text-main); font-size: 1.4rem; transition: 0.3s; }
+.social-icon:hover { transform: translateY(-3px); }
+
+
+/* --- UPDATED INFO ROW (System HUD) --- */
+.info-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  margin-top: 25px;
+  flex-wrap: wrap; /* Allows items to wrap on mobile */
+}
+
+/* Common style for all badges (Weather, Battery, Network) */
+.hud-badge {
+  background: var(--weather-bg);
+  padding: 8px 16px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease;
+}
+
+.hud-badge:hover {
+  transform: translateY(-2px);
+  background: var(--glass-border);
+}
+
+/* Specific colors for status */
+.online { color: #00ff88; } /* Bright Green */
+.offline { color: #ff4d4d; } /* Red */
+.battery-low { color: #ffcc00; } /* Yellow/Orange */
+
+/* Fullscreen Button (Small & Discrete) */
+.fullscreen-btn {
+  background: transparent;
+  border: 1px solid var(--glass-border);
+  color: var(--text-main);
+  padding: 8px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+.fullscreen-btn:hover {
+  background: var(--toggle-bg);
+  transform: scale(1.1);
+}
